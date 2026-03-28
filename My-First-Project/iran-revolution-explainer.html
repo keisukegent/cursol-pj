@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>イラン革命（1979）図解 — 一目でわかる流れと背景</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0f1218;
+      --bg-elev: #171b24;
+      --surface: #1e2430;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #e8eaef;
+      --muted: #9aa3b2;
+      --accent: #c9a227;
+      --accent-soft: rgba(201, 162, 39, 0.15);
+      --shah: #5b7fd4;
+      --shah-soft: rgba(91, 127, 212, 0.2);
+      --rev: #e85d4c;
+      --rev-soft: rgba(232, 93, 76, 0.18);
+      --ok: #3ecf8e;
+      --radius: 16px;
+      --radius-lg: 24px;
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+      --font: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", Meiryo, sans-serif;
+      --serif: "DM Serif Display", Georgia, "Times New Roman", serif;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f4f2ec;
+        --bg-elev: #ffffff;
+        --surface: #faf8f4;
+        --border: rgba(15, 18, 24, 0.1);
+        --text: #1a1d24;
+        --muted: #5c6473;
+        --shadow: 0 20px 60px rgba(26, 29, 36, 0.12);
+      }
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--text);
+      background: var(--bg);
+      background-image:
+        radial-gradient(ellipse 900px 500px at 10% -10%, rgba(201, 162, 39, 0.12), transparent),
+        radial-gradient(ellipse 700px 400px at 100% 20%, rgba(91, 127, 212, 0.1), transparent);
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      opacity: 0.9;
+    }
+
+    .skip {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      padding: 0.75rem 1rem;
+      background: var(--accent);
+      color: #111;
+      font-weight: 700;
+      z-index: 100;
+    }
+
+    .skip:focus {
+      left: 1rem;
+      top: 1rem;
+    }
+
+    .wrap {
+      width: min(920px, 100% - 32px);
+      margin: 0 auto;
+      padding: 2.5rem 0 5rem;
+    }
+
+    header.hero {
+      text-align: center;
+      padding: 2rem 0 3rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 3rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(201, 162, 39, 0.35);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      line-height: 1.15;
+      margin: 0 0 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero .lead {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 36em;
+      margin: 0 auto;
+    }
+
+    .hero .lead strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    section {
+      margin-bottom: 3.5rem;
+    }
+
+    section h2 {
+      font-size: 1.35rem;
+      font-weight: 900;
+      margin: 0 0 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    section h2 .num {
+      display: inline-grid;
+      place-items: center;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.95rem;
+      font-weight: 900;
+    }
+
+    .card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem 1.5rem 1.75rem;
+      box-shadow: var(--shadow);
+    }
+
+    .card p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 一言サマリー */
+    .one-liner {
+      display: grid;
+      gap: 1rem;
+      align-items: stretch;
+    }
+
+    @media (min-width: 720px) {
+      .one-liner {
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+      }
+    }
+
+    .pill {
+      text-align: center;
+      padding: 1.25rem 1rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+
+    .pill.shah {
+      background: linear-gradient(145deg, var(--shah-soft), transparent);
+      border-color: rgba(91, 127, 212, 0.35);
+    }
+
+    .pill.rev {
+      background: linear-gradient(145deg, var(--rev-soft), transparent);
+      border-color: rgba(232, 93, 76, 0.35);
+    }
+
+    .pill .label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.85;
+      margin-bottom: 0.35rem;
+    }
+
+    .pill.shah .label {
+      color: var(--shah);
+    }
+
+    .pill.rev .label {
+      color: var(--rev);
+    }
+
+    .pill .big {
+      font-weight: 900;
+      font-size: 1.05rem;
+      line-height: 1.35;
+    }
+
+    .arrow-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      min-height: 3rem;
+    }
+
+    .arrow-col .txt {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+    }
+
+    .arrow-h {
+      width: 100%;
+      max-width: 120px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--shah), var(--rev));
+      border-radius: 2px;
+      position: relative;
+    }
+
+    .arrow-h::after {
+      content: "";
+      position: absolute;
+      right: -2px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 7px solid transparent;
+      border-left-color: var(--rev);
+    }
+
+    @media (max-width: 719px) {
+      .arrow-col {
+        transform: rotate(90deg);
+        margin: 0.5rem 0;
+      }
+      .arrow-h {
+        max-width: 80px;
+      }
+    }
+
+    /* ビフォーアフター比較 */
+    .compare {
+      display: grid;
+      gap: 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .compare {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .compare-block {
+      border-radius: var(--radius);
+      padding: 1.25rem 1.35rem;
+      border: 1px solid var(--border);
+      min-height: 100%;
+    }
+
+    .compare-block h3 {
+      margin: 0 0 0.75rem;
+      font-size: 1rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .compare-block h3 .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .compare-block.before h3 .dot {
+      background: var(--shah);
+    }
+
+    .compare-block.after h3 .dot {
+      background: var(--rev);
+    }
+
+    .compare-block ul {
+      margin: 0;
+      padding-left: 1.15rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .compare-block ul li {
+      margin-bottom: 0.45rem;
+    }
+
+    .compare-block.before {
+      background: linear-gradient(160deg, var(--shah-soft), transparent 55%);
+    }
+
+    .compare-block.after {
+      background: linear-gradient(160deg, var(--rev-soft), transparent 55%);
+    }
+
+    /* 圧力の積み上げ */
+    .pressure-grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    @media (min-width: 600px) {
+      .pressure-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .pressure-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.1rem;
+      background: var(--surface);
+    }
+
+    .pressure-item h4 {
+      margin: 0 0 0.5rem;
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    .pressure-item p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .meter {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      margin-top: 0.65rem;
+      overflow: hidden;
+    }
+
+    @media (prefers-color-scheme: light) {
+      .meter {
+        background: rgba(0, 0, 0, 0.06);
+      }
+    }
+
+    .meter > span {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--shah), var(--rev));
+    }
+
+    .m-90 {
+      width: 90%;
+    }
+    .m-85 {
+      width: 85%;
+    }
+    .m-80 {
+      width: 80%;
+    }
+    .m-75 {
+      width: 75%;
+    }
+    .m-70 {
+      width: 70%;
+    }
+
+    /* タイムライン */
+    .timeline {
+      position: relative;
+      padding-left: 1.75rem;
+      margin: 0;
+      list-style: none;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 0.45rem;
+      top: 0.35rem;
+      bottom: 0.35rem;
+      width: 3px;
+      border-radius: 2px;
+      background: linear-gradient(180deg, var(--shah), var(--accent), var(--rev));
+    }
+
+    .timeline li {
+      position: relative;
+      padding-bottom: 1.75rem;
+    }
+
+    .timeline li:last-child {
+      padding-bottom: 0;
+    }
+
+    .timeline li::before {
+      content: "";
+      position: absolute;
+      left: -1.42rem;
+      top: 0.35rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--bg-elev);
+      border: 3px solid var(--accent);
+      box-shadow: 0 0 0 3px var(--bg);
+    }
+
+    .timeline .when {
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin-bottom: 0.2rem;
+    }
+
+    .timeline .what {
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .timeline .note {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* クライマックス フロー */
+    .flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: stretch;
+      justify-content: center;
+      gap: 0.65rem;
+      margin-top: 1rem;
+    }
+
+    .flow-step {
+      flex: 1 1 140px;
+      max-width: 200px;
+      text-align: center;
+      padding: 1rem 0.75rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .flow-step strong {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.35rem;
+    }
+
+    .flow-step span {
+      font-weight: 800;
+      font-size: 0.95rem;
+      line-height: 1.35;
+    }
+
+    .flow-arrow {
+      display: flex;
+      align-items: center;
+      color: var(--muted);
+      font-size: 1.25rem;
+      font-weight: 300;
+      user-select: none;
+    }
+
+    @media (max-width: 639px) {
+      .flow-arrow {
+        width: 100%;
+        justify-content: center;
+        transform: rotate(90deg);
+        margin: -0.25rem 0;
+      }
+    }
+
+    /* 権力構造 簡易図 */
+    .power-diagram {
+      display: grid;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    @media (min-width: 700px) {
+      .power-diagram {
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+      }
+    }
+
+    .power-box {
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .power-box.top {
+      grid-column: 1 / -1;
+      background: var(--accent-soft);
+      border-color: rgba(201, 162, 39, 0.4);
+      font-weight: 800;
+    }
+
+    .power-box.side {
+      background: var(--surface);
+    }
+
+    .power-box.side small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-top: 0.35rem;
+      font-weight: 500;
+    }
+
+    .power-join {
+      font-size: 2rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* 用語 */
+    .glossary {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    @media (min-width: 560px) {
+      .glossary {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .glossary dt {
+      font-weight: 800;
+      font-size: 0.92rem;
+      margin: 0;
+      padding-top: 0.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .glossary dd {
+      margin: 0.25rem 0 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+      padding-bottom: 0.5rem;
+    }
+
+    .glossary div:nth-child(-n + 2) dt {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    @media (min-width: 560px) {
+      .glossary div:nth-child(2) dt {
+        border-top: none;
+        padding-top: 0;
+      }
+    }
+
+    .disclaimer {
+      font-size: 0.85rem;
+      color: var(--muted);
+      border-left: 3px solid var(--accent);
+      padding: 0.75rem 1rem;
+      margin: 2rem 0 0;
+      background: rgba(201, 162, 39, 0.06);
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+
+    footer {
+      text-align: center;
+      padding-top: 2rem;
+      margin-top: 2rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        color: #111;
+      }
+      .card,
+      .pill,
+      .compare-block,
+      .pressure-item,
+      .flow-step,
+      .power-box {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">本文へスキップ</a>
+
+  <div class="wrap">
+    <header class="hero">
+      <div class="badge" aria-hidden="true">図解 · 歴史</div>
+      <h1>イラン革命<br /><span style="font-size: 0.55em; color: var(--muted); font-family: var(--font); font-weight: 700;">1977–1979 · パールヴィー朝からイスラーム共和国へ</span></h1>
+      <p class="lead">
+        <strong>王様（シャー）中心の体制</strong>が、約2年の大規模な抗議と政治闘争の末に崩れ、
+        <strong>宗教指導者を軸とした新国家</strong>が誕生した変化。ここでは「なぜ起きたか」「何がどう変わったか」を図で追います。
+      </p>
+    </header>
+
+    <main id="main">
+      <!-- 0. 超要約 -->
+      <section aria-labelledby="s0">
+        <h2 id="s0"><span class="num">0</span> 30秒でいうと</h2>
+        <div class="card one-liner">
+          <div class="pill shah">
+            <div class="label">Before</div>
+            <div class="big">親米・近代化を進めた王政<br />（シャー独裁＋秘密警察）</div>
+          </div>
+          <div class="arrow-col" aria-hidden="true">
+            <span class="txt">圧力</span>
+            <div class="arrow-h"></div>
+          </div>
+          <div class="pill rev">
+            <div class="label">After</div>
+            <div class="big">国民投票で承認された<br />イスラーム共和国（新憲法）</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1. ビフォーアフター -->
+      <section aria-labelledby="s1">
+        <h2 id="s1"><span class="num">1</span> 何が変わった？（統治のイメージ）</h2>
+        <div class="card compare" role="list">
+          <div class="compare-block before" role="listitem">
+            <h3><span class="dot" aria-hidden="true"></span>革命前（バラム・パールヴィー朝末期）</h3>
+            <ul>
+              <li><strong style="color: var(--text)">最高権力</strong>：シャー（国王）と王権に近い側近</li>
+              <li><strong style="color: var(--text)">正統性</strong>：王統・親衛隊・外国（特に米）との同盟</li>
+              <li><strong style="color: var(--text)">抑圧</strong>：サヴァーク（秘密警察）による監視・拘束</li>
+              <li><strong style="color: var(--text)">社会</strong>：都市の近代化・西化と、地方・宗教層との溝</li>
+            </ul>
+          </div>
+          <div class="compare-block after" role="listitem">
+            <h3><span class="dot" aria-hidden="true"></span>革命直後〜新体制</h3>
+            <ul>
+              <li><strong style="color: var(--text)">象徴・方向性</strong>：ホメイニー師ら「イスラーム」路線の優位</li>
+              <li><strong style="color: var(--text)">制度</strong>：共和制＋宗教監護（ヴィラーヤト・アル＝ファキーフ）を柱にした憲法</li>
+              <li><strong style="color: var(--text)">政治</strong>：多様な勢力が一時共存したのち、権力の再編・粛清も</li>
+              <li><strong style="color: var(--text)">対外</strong>：「米国＝介入の象徴」というナラティブが強まる</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. なぜ怒りが溜まったか -->
+      <section aria-labelledby="s2">
+        <h2 id="s2"><span class="num">2</span> なぜ爆発した？（火種の重なり）</h2>
+        <p style="color: var(--muted); margin-top: 0; max-width: 42em;">
+          実際には左派・民族・バザール（商人）・宗教・中間層など<strong>動機はバラバラ</strong>でした。図は「わかりやすさ」のために代表要因を並べたものです。
+        </p>
+        <div class="card pressure-grid">
+          <article class="pressure-item">
+            <h4>① 急ぎすぎた近代化（ホワイト・レボリューション）</h4>
+            <p>土地改革・女性の投票権など改革は進んだ一方、伝統的な層や地主層の不満も生んだ。</p>
+            <div class="meter" role="img" aria-label="相対的な社会的緊張度・高"><span class="m-80"></span></div>
+          </article>
+          <article class="pressure-item">
+            <h4>② 腐敗・格差・インフレ</h4>
+            <p>石油ドルと豪華な国家プロジェクトのイメージが、「庶民には届かない」と感じさせた。</p>
+            <div class="meter" role="img" aria-label="相対的な社会的緊張度・高"><span class="m-85"></span></div>
+          </article>
+          <article class="pressure-item">
+            <h4>③ 秘密警察（サヴァーク）と言論統制</h4>
+            <p>反体制は「消される」恐怖。抗議のたびに不信が雪だるま式に。</p>
+            <div class="meter" role="img" aria-label="相対的な社会的緊張度・高"><span class="m-90"></span></div>
+          </article>
+          <article class="pressure-item">
+            <h4>④ 外国（特に米国）との近さ</h4>
+            <p>CIA関与のクーデター記憶（1953年）など、「主権が損なわれている」という感情が根強かった。</p>
+            <div class="meter" role="img" aria-label="相対的な社会的緊張度・やや高"><span class="m-75"></span></div>
+          </article>
+          <article class="pressure-item">
+            <h4>⑤ 宗教指導者の動員力</h4>
+            <p>モスク・記念行事・カセットテープでメッセージが拡散。都市の中間層とも接続。</p>
+            <div class="meter" role="img" aria-label="相対的な社会的緊張度・高"><span class="m-85"></span></div>
+          </article>
+          <article class="pressure-item">
+            <h4>⑥ トリガー（例：報道・デモの鎮圧）</h4>
+            <p>特定の日の流血事件などが「もう限界」という共同認識を作り、ストライキが連鎖。</p>
+            <div class="meter" role="img" aria-label="相対的な社会的緊張度・高"><span class="m-70"></span></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 3. 権力の三角形（概念図） -->
+      <section aria-labelledby="s3">
+        <h2 id="s3"><span class="num">3</span> 革命後、何が「上」に来たか（概念図）</h2>
+        <div class="card">
+          <p style="margin-top: 0; color: var(--muted); max-width: 44em;">
+            憲法上の設計を<strong>極度に単純化</strong>したイメージです。実務は議会・大統領・革命評議会・軍・宗教機関などが絡み合います。
+          </p>
+          <div class="power-diagram">
+            <div class="power-box top">最高指導者（ファキーフ）<br /><small>「イスラームの原則に沿うか」の最終監視</small></div>
+            <div class="power-box side">選挙で選ばれる機関<br /><small>議会・大統領など（枠組みの中で）</small></div>
+            <div class="power-join" aria-hidden="true">＋</div>
+            <div class="power-box side">革命の遺産・治安機関<br /><small>イデオロギー・治安の実力組織</small></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. タイムライン -->
+      <section aria-labelledby="s4">
+        <h2 id="s4"><span class="num">4</span> 時系列（1977〜1979の山場）</h2>
+        <div class="card">
+          <ul class="timeline">
+            <li>
+              <div class="when">1977年頃</div>
+              <div class="what">手紙・声明・小さなデモから再燃</div>
+              <p class="note">知識人・宗教界が体制批判を公に。沈黙が破れる。</p>
+            </li>
+            <li>
+              <div class="when">1978年</div>
+              <div class="what">全国規模のデモ・ストライキ・死者が出る衝突</div>
+              <p class="note">都市ごとに「休業・停止」が連鎖。王権の「強さ」のイメージが崩れる。</p>
+            </li>
+            <li>
+              <div class="when">1979年1月</div>
+              <div class="what">シャーが国外へ（事実上の退陣）</div>
+              <p class="note">体制側の分裂・外国のスタンス変化も重なった。</p>
+            </li>
+            <li>
+              <div class="when">1979年2月</div>
+              <div class="what">ホメイニーが帰国、暫定政権の実権が移動</div>
+              <p class="note">多党派の連合から、次第に宗教路線優位へ。</p>
+            </li>
+            <li>
+              <div class="when">1979年4月</div>
+              <div class="what">国民投票で「イスラーム共和国」承認</div>
+              <p class="note">その後、憲法制定・大使館人質事件など、国際政治の舞台が激変。</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 5. クライマックスの流れ -->
+      <section aria-labelledby="s5">
+        <h2 id="s5"><span class="num">5</span> クライマックスの流れ（ストーリー型）</h2>
+        <div class="card">
+          <div class="flow" role="list">
+            <div class="flow-step" role="listitem">
+              <strong>STEP 1</strong>
+              <span>日常が止まる<br />（スト・封鎖）</span>
+            </div>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <div class="flow-step" role="listitem">
+              <strong>STEP 2</strong>
+              <span>軍・官僚の<br />踏み絵</span>
+            </div>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <div class="flow-step" role="listitem">
+              <strong>STEP 3</strong>
+              <span>シャー退避<br />権力の空白</span>
+            </div>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <div class="flow-step" role="listitem">
+              <strong>STEP 4</strong>
+              <span>ホメイニー帰国<br />動員の核</span>
+            </div>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <div class="flow-step" role="listitem">
+              <strong>STEP 5</strong>
+              <span>新国家の<br />正当化投票</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. 用語ミニ辞典 -->
+      <section aria-labelledby="s6">
+        <h2 id="s6"><span class="num">6</span> 用語ミニ辞典</h2>
+        <div class="card glossary">
+          <div>
+            <dl>
+              <dt>シャー（Shah）</dt>
+              <dd>国王。パールヴィー朝の最後はモハンマド・レザー。</dd>
+              <dt>ホメイニー</dt>
+              <dd>亡命中から体制を痛烈に批判。帰国後、革命の象徴的人物に。</dd>
+            </dl>
+          </div>
+          <div>
+            <dl>
+              <dt>サヴァーク（SAVAK）</dt>
+              <dd>王政イランの秘密警察。恐怖政治の象徴として記憶された。</dd>
+              <dt>イスラーム共和国</dt>
+              <dd>宗教原則と共和制を組み合わせた国号・国家形態（憲法で具体化）。</dd>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <p class="disclaimer">
+        歴史は解釈が分かれます。本ページは教育向けの<strong>超要約</strong>であり、当事者の多様な経験（少数民族、女性、世俗派、左派など）や国際関係の細部は省いています。試験・論文では一次資料と専門書で裏取りしてください。
+      </p>
+    </main>
+
+    <footer>
+      イラン革命 図解 · 静的HTML/CSSのみ · ローカルで <code>iran-revolution-explainer.html</code> を開いて閲覧できます
+    </footer>
+  </div>
+</body>
+</html>
